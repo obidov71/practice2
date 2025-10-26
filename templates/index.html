@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация о студентах</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .student-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px auto;
+            max-width: 500px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .student-card h2 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .student-card p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Информация о студентах</h1>
+
+    {% for student in students %}
+    <div class="student-card">
+        <h2>{{ student.surname }} {{ student.name }}</h2>
+        <p><strong>Возраст:</strong> {{ student.age }}</p>
+        <p><strong>Электронная почта:</strong> {{ student.email }}</p>
+        <p><strong>Адрес:</strong> {{ student.locate }}</p>
+        <p><strong>Описание:</strong> {{ student.description }}</p>
+    </div>
+    {% empty %}
+    <p>Нет данных о студентах.</p>
+    {% endfor %}
+</body>
+</html>
